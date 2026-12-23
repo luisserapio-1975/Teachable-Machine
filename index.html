@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101827" />
+    <meta name="description" content="Classificador por webcam com modelo treinado no Teachable Machine." />
+    <title>Visão IA — Classificador</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Visão IA início">
+          <span class="brand-mark">V</span>
+          <span>VISÃO<span class="brand-light"> IA</span></span>
+        </a>
+        <span class="model-status"><i></i> MODELO LOCAL</span>
+      </header>
+
+      <main class="shell">
+        <section class="intro">
+          <p class="eyebrow">CLASSIFICAÇÃO EM TEMPO REAL</p>
+          <h1>Leitura inteligente<br /><span>através da câmara.</span></h1>
+          <p class="subtitle">Aponte a webcam para um objeto ou gesto e veja a classe reconhecida pelo modelo.</p>
+        </section>
+
+        <section class="workspace" aria-label="Área de classificação">
+          <article class="panel camera-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">01 / CAPTURA</p>
+                <h2>Webcam</h2>
+              </div>
+              <span id="cameraState" class="state-pill">DESLIGADA</span>
+            </div>
+            <div class="camera-frame">
+              <video id="webcam" autoplay playsinline muted></video>
+              <div id="cameraPlaceholder" class="camera-placeholder">
+                <div class="camera-icon">⌁</div>
+                <strong>Câmara pronta para iniciar</strong>
+                <span>Autorize o acesso à webcam no navegador.</span>
+              </div>
+              <div class="scan-line"></div>
+              <span class="camera-corner corner-tl"></span>
+              <span class="camera-corner corner-tr"></span>
+              <span class="camera-corner corner-bl"></span>
+              <span class="camera-corner corner-br"></span>
+            </div>
+            <div class="camera-actions">
+              <button id="startButton" class="button button-primary"><span>▶</span> Iniciar câmara</button>
+              <button id="stopButton" class="button button-secondary" disabled>Parar</button>
+            </div>
+            <p class="hint">A webcam só é ativada após clicar em “Iniciar câmara”.</p>
+          </article>
+
+          <article class="panel result-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">02 / RESULTADO</p>
+                <h2>Leitura do modelo</h2>
+              </div>
+              <span id="modelState" class="state-pill state-loading">A CARREGAR</span>
+            </div>
+
+            <div class="result-main">
+              <span class="result-label">CLASSE IDENTIFICADA</span>
+              <div id="topLabel" class="top-label">—</div>
+              <div class="confidence-line">
+                <span>Confiança</span>
+                <strong id="topConfidence">0%</strong>
+              </div>
+              <div class="confidence-track"><div id="topConfidenceBar" class="confidence-fill"></div></div>
+              <p id="resultMessage" class="result-message">Inicie a câmara para começar a classificação.</p>
+            </div>
+
+            <div class="all-results">
+              <div class="list-heading"><span>PROBABILIDADE POR CLASSE</span><span>VALOR</span></div>
+              <div id="predictions" class="prediction-list">
+                <p class="empty-predictions">Os resultados aparecerão aqui.</p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <div id="errorBox" class="error-box" role="alert" hidden></div>
+        <footer>
+          <span>MODELO: EMBEDDED IMAGE</span>
+          <span>PROCESSAMENTO NO NAVEGADOR · TENSORFLOW.JS</span>
+        </footer>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
