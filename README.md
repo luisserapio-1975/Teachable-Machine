@@ -125,3 +125,5 @@ A inferência é executada no navegador com TensorFlow.js. O código desta aplic
 - A confiança apresentada é a probabilidade devolvida pelo modelo, não uma garantia de correção.
 - A qualidade da classificação depende das imagens usadas no treino, da iluminação, do enquadramento e das condições de utilização.
 - Os nomes das classes foram mantidos conforme os metadados fornecidos.
+
+# Aplicação criada por Luis Serápio
